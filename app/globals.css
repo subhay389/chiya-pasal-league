@@ -1,0 +1,86 @@
+/* A tea shop front: painted green shutters, an awning, and tea-coloured accents. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4f7f6, #0d1817);
+  --panel: light-dark(#ffffff, #142321);
+  --ink: light-dark(#13211f, #e6efed);
+  --muted: light-dark(#556764, #97aaa6);
+  --line: light-dark(#d8e1df, #263936);
+  --shutter: #0d5650;
+  --tea: #d98a2b;
+  --up: light-dark(#0b7a4b, #5bd19a);
+  --up-ground: light-dark(#e4f4ec, #14342a);
+  --down: light-dark(#b3341f, #ff9580);
+  --down-ground: light-dark(#fbeae6, #3a201b);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1.0625rem/1.5 var(--font-anek), system-ui, sans-serif;
+}
+
+.page { max-width: 54rem; margin: 0 auto; padding: 0 1rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--tea); outline-offset: 2px; }
+
+h1, h2 { font-stretch: 85%; line-height: 1.1; text-wrap: balance; }
+h2 { margin: 0 0 0.75rem; font-size: 1.6rem; font-weight: 700; }
+
+.masthead { background: var(--shutter); color: #fff; }
+.masthead h1 { margin: 0; padding-top: 1.75rem; font-size: clamp(2.6rem, 9vw, 4.25rem); font-weight: 800; }
+.masthead p { margin: 0.25rem 0 1.25rem; color: #cfe5e1; }
+.awning {
+  height: 1.25rem;
+  background: repeating-linear-gradient(90deg, var(--tea) 0 2rem, #fff 2rem 4rem);
+  mask: radial-gradient(1rem 1.25rem at 50% 0, #000 98%, transparent) 0 0 / 2rem 100%;
+}
+
+nav { display: flex; gap: 0.25rem; overflow-x: auto; margin-top: 1.25rem; }
+nav a { padding: 0.5rem 0.9rem; border-radius: 0.4rem; text-decoration: none; }
+nav a:hover { background: var(--line); }
+nav a[aria-current] { background: var(--shutter); color: #fff; font-weight: 600; }
+.status { margin: 0.75rem 0 1.5rem; color: var(--muted); }
+
+section { margin: 0 0 2.5rem; }
+section.main { margin-bottom: 0; }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.65rem 0.75rem; text-align: right; }
+thead th { color: var(--muted); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+tbody tr { border-top: 1px solid var(--line); }
+.team { text-align: left; width: 100%; font-weight: 400; }
+.team a { display: block; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.team a:hover { text-decoration: underline; }
+.team span { color: var(--muted); font-size: 0.95rem; }
+.team em { display: block; font-size: 0.9rem; font-style: normal; font-weight: 600; }
+.rank { white-space: nowrap; font-weight: 650; }
+.climb { display: inline-block; width: 1.1rem; font-size: 0.65rem; text-align: center; color: var(--muted); }
+.climb.up, .promoted em, .swap .up b { color: var(--up); }
+.climb.down, .relegated em, .swap .down b { color: var(--down); }
+.month { font-size: 1.3rem; font-weight: 750; }
+tr.promoted { background: var(--up-ground); }
+tr.relegated { background: var(--down-ground); }
+
+.swap { margin: 1rem 0 2rem; padding-left: 1rem; border-left: 4px solid var(--tea); }
+.swap p { margin: 0; }
+.swap p:first-child { color: var(--muted); }
+
+.history th, .history td { text-align: left; vertical-align: top; }
+.rules { margin: 0; padding-left: 1.2rem; max-width: 65ch; }
+.rules li { margin-bottom: 0.4rem; }
+footer { padding: 1rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 34rem) {
+  th, td { padding: 0.6rem 0.35rem; }
+  tr > :first-child { padding-left: 0.6rem; }
+  tr > :last-child { padding-right: 0.6rem; }
+  thead th { font-size: 0.8rem; }
+  .wide { display: none; }
+  .month { font-size: 1.15rem; }
+  .history { font-size: 0.95rem; }
+  .history thead th { white-space: normal; }
+}
